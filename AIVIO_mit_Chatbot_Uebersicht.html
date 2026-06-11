@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AIVIO – Intelligenter Kundenservice mit KI</title>
+
+<meta name="description" content="Automatisieren Sie Ihren Kundenservice mit AIVIO. Selbst gehostete KI, DSGVO-konform, mehrsprachig und rund um die Uhr verfügbar.">
+
+<meta name="keywords" content="
+KI Kundenservice,
+KI Support,
+Customer Service Automation,
+AI Customer Support,
+DSGVO KI,
+KI Chatbot Unternehmen,
+Kundenservice automatisieren
+">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--primary:#00BFFF;
+--secondary:#00E5FF;
+--bg:#030712;
+--card:rgba(255,255,255,0.05);
+--border:rgba(255,255,255,0.08);
+--text:#ffffff;
+--muted:#94a3b8;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(0,191,255,.15),transparent 30%),
+radial-gradient(circle at 80% 30%,rgba(0,229,255,.10),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(0,191,255,.10),transparent 40%);
+pointer-events:none;
+z-index:-1;
+}
+
+.container{
+width:90%;
+max-width:1400px;
+margin:auto;
+}
+
+.glass{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:
+0 10px 40px rgba(0,191,255,.08);
+}
+
+section{
+padding:120px 0;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:999;
+backdrop-filter:blur(20px);
+background:rgba(3,7,18,.7);
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.nav-content{
+display:flex;
+justify-content:space-between;
+align-items:center;
+height:80px;
+}
+
+.logo{
+font-size:30px;
+font-weight:900;
+letter-spacing:2px;
+}
+
+.logo span{
+color:var(--primary);
+}
+
+.nav-links{
+display:flex;
+gap:35px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+opacity:.8;
+transition:.3s;
+}
+
+.nav-links a:hover{
+opacity:1;
+color:var(--primary);
+}
+
+.btn{
+padding:15px 28px;
+border-radius:14px;
+text-decoration:none;
+display:inline-flex;
+align-items:center;
+gap:10px;
+font-weight:600;
+transition:.3s;
+}
+
+.btn-primary{
+background:linear-gradient(
+135deg,
+var(--primary),
+var(--secondary)
+);
+color:white;
+}
+
+.btn-secondary{
+border:1px solid rgba(255,255,255,.1);
+color:white;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+padding-top:100px;
+}
+
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:80px;
+align-items:center;
+}
+
+.badges{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.badge{
+padding:10px 18px;
+border-radius:100px;
+font-size:14px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+}
+
+.hero h1{
+font-size:78px;
+line-height:1;
+font-weight:900;
+margin-bottom:25px;
+}
+
+.gradient{
+background:linear-gradient(
+90deg,
+#00BFFF,
+#00E5FF
+);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:22px;
+line-height:1.7;
+color:var(--muted);
+max-width:700px;
+margin-bottom:40px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.dashboard{
+padding:30px;
+border-radius:30px;
+position:relative;
+overflow:hidden;
+}
+
+.dashboard::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:rgba(0,191,255,.15);
+filter:blur(150px);
+top:-250px;
+right:-150px;
+}
+
+.dashboard-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:30px;
+}
+
+.dashboard-title{
+font-size:22px;
+font-weight:700;
+}
+
+.live{
+color:#22c55e;
+font-weight:600;
+}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.metric{
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.06);
+}
+
+.metric-label{
+font-size:14px;
+color:var(--muted);
+}
+
+.metric-value{
+font-size:32px;
+font-weight:800;
+margin-top:10px;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:80px;
+}
+
+.section-title h2{
+font-size:60px;
+margin-bottom:15px;
+}
+
+.section-title p{
+color:var(--muted);
+max-width:700px;
+margin:auto;
+}
+
+.problem-grid{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:25px;
+}
+
+.problem-card{
+padding:35px;
+border-radius:25px;
+transition:.4s;
+}
+
+.problem-card:hover{
+transform:translateY(-10px);
+border-color:rgba(0,191,255,.4);
+}
+
+.problem-card h3{
+margin-top:20px;
+font-size:22px;
+}
+
+.problem-card p{
+margin-top:15px;
+color:var(--muted);
+line-height:1.7;
+}
+
+.process{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+position:relative;
+}
+
+.step{
+padding:35px;
+border-radius:25px;
+text-align:center;
+position:relative;
+}
+
+.step-number{
+font-size:50px;
+font-weight:900;
+margin-bottom:20px;
+color:var(--primary);
+}
+
+.step h3{
+margin-bottom:15px;
+}
+
+.step p{
+color:var(--muted);
+line-height:1.7;
+}
+
+.network-bg{
+position:absolute;
+inset:0;
+pointer-events:none;
+opacity:.15;
+background:
+linear-gradient(
+90deg,
+transparent,
+#00BFFF,
+transparent
+);
+height:2px;
+top:50%;
+}
+
+@media(max-width:1200px){
+
+.hero-grid{
+grid-template-columns:1fr;
+}
+
+.problem-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.process{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hero h1{
+font-size:56px;
+}
+
+}
+
+@media(max-width:768px){
+
+.problem-grid{
+grid-template-columns:1fr;
+}
+
+.process{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:42px;
+}
+
+.nav-links{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="container nav-content">
+
+<div class="logo">
+AI<span>VIO</span>
+</div>
+
+<div class="nav-links">
+<a href="#problem">Problem</a>
+<a href="#solution">Lösung</a>
+<a href="#features">Features</a>
+<a href="#industries">Branchen</a>
+<a href="#roi">ROI Rechner</a>
+<a href="#contact">Kontakt</a>
+</div>
+
+<a href="#contact" class="btn btn-primary">
+Kostenlose Beratung
+</a>
+
+</div>
+</nav>
+
+<section class="hero">
+
+<div class="container">
+
+<div class="hero-grid">
+
+<div>
+
+<div class="badges">
+
+<div class="badge">✓ DSGVO-konform</div>
+<div class="badge">✓ Selbst gehostet</div>
+<div class="badge">✓ 24/7 verfügbar</div>
+<div class="badge">✓ Mehrsprachig</div>
+
+</div>
+
+<h1>
+
+Jeder Kunde verdient
+eine
+
+<span class="gradient">
+sofortige Antwort.
+</span>
+
+</h1>
+
+<p>
+
+AIVIO automatisiert Ihren Kundenservice
+mit intelligenter KI und beantwortet
+Kundenanfragen rund um die Uhr –
+schnell, zuverlässig und in mehreren
+Sprachen.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#contact" class="btn btn-primary">
+Kostenlose Beratung
+</a>
+
+<a href="#features" class="btn btn-secondary">
+Live-Demo ansehen
+</a>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="dashboard glass">
+
+<div class="dashboard-header">
+
+<div class="dashboard-title">
+AIVIO Intelligence™
+</div>
+
+<div class="live">
+● LIVE
+</div>
+
+</div>
+
+<div class="dashboard-grid">
+
+<div class="metric">
+<div class="metric-label">
+Supportanfragen
+</div>
+<div class="metric-value">
+1.284
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">
+Antwortzeit
+</div>
+<div class="metric-value">
+1.4s
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">
+Automatisierungsquote
+</div>
+<div class="metric-value">
+92%
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">
+Zufriedenheit
+</div>
+<div class="metric-value">
+98%
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">
+Kostenersparnis
+</div>
+<div class="metric-value">
+18.450€
+</div>
+</div>
+
+<div class="metric">
+<div class="metric-label">
+Status
+</div>
+<div class="metric-value">
+Wachstum
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="problem">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Warum Unternehmen täglich Kunden verlieren
+</h2>
+
+<p>
+Veraltete Supportprozesse führen zu
+verpassten Chancen, sinkender Kundenzufriedenheit
+und unnötigen Kosten.
+</p>
+
+</div>
+
+<div class="problem-grid">
+
+<div class="problem-card glass">
+<h3>Lange Wartezeiten</h3>
+<p>
+Kunden erwarten sofortige Antworten.
+</p>
+</div>
+
+<div class="problem-card glass">
+<h3>Hohe Personalkosten</h3>
+<p>
+Supportteams wachsen schneller als Umsätze.
+</p>
+</div>
+
+<div class="problem-card glass">
+<h3>Begrenzte Erreichbarkeit</h3>
+<p>
+Anfragen außerhalb der Öffnungszeiten bleiben liegen.
+</p>
+</div>
+
+<div class="problem-card glass">
+<h3>Sprachbarrieren</h3>
+<p>
+Internationale Kunden erwarten mehrsprachige Hilfe.
+</p>
+</div>
+
+<div class="problem-card glass">
+<h3>Überlastete Teams</h3>
+<p>
+Wiederkehrende Fragen blockieren wertvolle Ressourcen.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="solution">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Kundenservice neu definiert.
+</h2>
+
+<p>
+Von der Anfrage bis zur Antwort –
+vollautomatisch durch AIVIO Intelligence™.
+</p>
+
+</div>
+
+<div class="process">
+
+<div class="network-bg"></div>
+
+<div class="step glass">
+
+<div class="step-number">
+01
+</div>
+
+<h3>
+Anfrage empfangen
+</h3>
+
+<p>
+Kunden kontaktieren Ihr Unternehmen.
+</p>
+
+</div>
+
+<div class="step glass">
+
+<div class="step-number">
+02
+</div>
+
+<h3>
+Analyse
+</h3>
+
+<p>
+AIVIO versteht Kontext und Absicht.
+</p>
+
+</div>
+
+<div class="step glass">
+
+<div class="step-number">
+03
+</div>
+
+<h3>
+Antwort generieren
+</h3>
+
+<p>
+KI erstellt die optimale Antwort.
+</p>
+
+</div>
+
+<div class="step glass">
+
+<div class="step-number">
+04
+</div>
+
+<h3>
+Sofortige Hilfe
+</h3>
+
+<p>
+Der Kunde erhält innerhalb von Sekunden Unterstützung.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+<!-- ===================================== -->
+<!-- AIVIO INTELLIGENCE -->
+<!-- ===================================== -->
+
+<section id="features">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Angetrieben von
+<span class="gradient">AIVIO Intelligence™</span>
+</h2>
+
+<p>
+Eine speziell trainierte KI-Plattform,
+die Kundenanfragen versteht,
+analysiert und automatisch beantwortet.
+</p>
+
+</div>
+
+<div class="feature-grid">
+
+<div class="feature-card glass">
+<h3>Kontextverständnis</h3>
+<p>
+Versteht Gespräche, Absichten und Zusammenhänge.
+</p>
+</div>
+
+<div class="feature-card glass">
+<h3>Mehrsprachigkeit</h3>
+<p>
+Kommunikation in über 50 Sprachen.
+</p>
+</div>
+
+<div class="feature-card glass">
+<h3>Geschwindigkeit</h3>
+<p>
+Antworten innerhalb weniger Sekunden.
+</p>
+</div>
+
+<div class="feature-card glass">
+<h3>Skalierbarkeit</h3>
+<p>
+Tausende Anfragen gleichzeitig bearbeiten.
+</p>
+</div>
+
+<div class="feature-card glass">
+<h3>Sicherheit</h3>
+<p>
+DSGVO-konforme Infrastruktur in Europa.
+</p>
+</div>
+
+<div class="feature-card glass">
+<h3>Selbst gehostet</h3>
+<p>
+Maximale Kontrolle über Ihre Daten.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.feature-card{
+padding:35px;
+border-radius:25px;
+transition:.4s;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+border:1px solid rgba(0,191,255,.4);
+}
+
+.feature-card h3{
+font-size:24px;
+margin-bottom:15px;
+}
+
+.feature-card p{
+color:var(--muted);
+line-height:1.7;
+}
+
+@media(max-width:900px){
+
+.feature-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- PREMIUM FEATURES -->
+<!-- ===================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Alles was moderner Support braucht
+</h2>
+
+<p>
+Eine Plattform für intelligenten Kundenservice.
+</p>
+
+</div>
+
+<div class="premium-grid">
+
+<div class="premium-card glass">💬 Live Chat</div>
+<div class="premium-card glass">🎫 Ticketing</div>
+<div class="premium-card glass">🔗 CRM Integration</div>
+<div class="premium-card glass">📚 Wissensdatenbank</div>
+<div class="premium-card glass">⚙ API Schnittstellen</div>
+<div class="premium-card glass">📊 Analytics Dashboard</div>
+<div class="premium-card glass">🌍 Mehrsprachigkeit</div>
+<div class="premium-card glass">🤖 Automatische FAQ Bearbeitung</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.premium-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.premium-card{
+padding:40px;
+font-size:22px;
+font-weight:600;
+border-radius:25px;
+text-align:center;
+transition:.4s;
+}
+
+.premium-card:hover{
+transform:translateY(-10px);
+}
+
+@media(max-width:1000px){
+
+.premium-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:700px){
+
+.premium-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- BRANCHEN -->
+<!-- ===================================== -->
+
+<section id="industries">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Branchenlösungen
+</h2>
+
+<p>
+AIVIO passt sich Ihrem Unternehmen an.
+</p>
+
+</div>
+
+<div class="industry-grid">
+
+<div class="industry-card glass">
+<h3>Online Shops</h3>
+<p>
+Automatische Produkt- und Bestellanfragen.
+</p>
+</div>
+
+<div class="industry-card glass">
+<h3>IT-Unternehmen</h3>
+<p>
+Technischer Support rund um die Uhr.
+</p>
+</div>
+
+<div class="industry-card glass">
+<h3>Dienstleister</h3>
+<p>
+Termin- und Serviceanfragen automatisieren.
+</p>
+</div>
+
+<div class="industry-card glass">
+<h3>Agenturen</h3>
+<p>
+Leadqualifizierung und Kundenbetreuung.
+</p>
+</div>
+
+<div class="industry-card glass">
+<h3>Handwerksbetriebe</h3>
+<p>
+Angebots- und Projektanfragen automatisieren.
+</p>
+</div>
+
+<div class="industry-card glass">
+<h3>KMU</h3>
+<p>
+Professioneller Support ohne eigenes Callcenter.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.industry-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.industry-card{
+padding:35px;
+border-radius:25px;
+}
+
+.industry-card h3{
+margin-bottom:15px;
+}
+
+.industry-card p{
+color:var(--muted);
+line-height:1.7;
+}
+
+@media(max-width:900px){
+
+.industry-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+
+<!-- ===================================== -->
+<!-- CHATBOT VERGLEICH -->
+<!-- ===================================== -->
+<section id="chatbot-vergleich">
+<div class="container">
+<div class="section-title">
+<h2>Welcher KI-Chatbot passt zu Ihrem Unternehmen?</h2>
+<p>Je höher die Anforderungen an Datenschutz, Individualisierung und Automatisierung sind, desto größer ist der Mehrwert einer professionellen Lösung.</p>
+</div>
+
+<div class="comparison glass">
+<table>
+<tr>
+<th>Funktion</th>
+<th>Basis</th>
+<th>Business</th>
+<th>Enterprise</th>
+</tr>
+<tr>
+<td>Beantwortung einfacher FAQs</td>
+<td>✓</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Training mit Ihren Unternehmensdaten</td>
+<td>–</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>CRM- & API-Integration</td>
+<td>–</td>
+<td>Optional</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Mehrsprachiger Support</td>
+<td>Begrenzt</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>DSGVO-konformes Self-Hosting</td>
+<td>–</td>
+<td>Optional</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Automatisierung komplexer Prozesse</td>
+<td>–</td>
+<td>Teilweise</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ideal für</td>
+<td>Kleine Websites</td>
+<td>Wachsende Unternehmen</td>
+<td>Unternehmen mit hohem Supportvolumen</td>
+</tr>
+</table>
+</div>
+</div>
+</section>
+
+
+<!-- ===================================== -->
+<!-- ROI RECHNER -->
+<!-- ===================================== -->
+
+<section id="roi">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+ROI Rechner
+</h2>
+
+<p>
+Berechnen Sie Ihr Einsparpotenzial mit AIVIO.
+</p>
+
+</div>
+
+<div class="roi-box glass">
+
+<div class="roi-grid">
+
+<div>
+
+<label>Mitarbeiterkosten pro Monat (€)</label>
+<input type="number" id="salary" value="3000">
+
+<label>Supportanfragen pro Monat</label>
+<input type="number" id="tickets" value="1000">
+
+<label>Bearbeitungszeit pro Anfrage (Minuten)</label>
+<input type="number" id="minutes" value="5">
+
+<button onclick="calculateROI()" class="btn btn-primary">
+Einsparung berechnen
+</button>
+
+</div>
+
+<div class="roi-result">
+
+<h3>Potenzielle Einsparung</h3>
+
+<div id="saving">
+0 €
+</div>
+
+<p>
+Durch KI-Automatisierung können bis zu 70 %
+der Supportkosten reduziert werden.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.roi-box{
+padding:50px;
+border-radius:30px;
+}
+
+.roi-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+}
+
+.roi-box label{
+display:block;
+margin-top:20px;
+margin-bottom:10px;
+}
+
+.roi-box input{
+width:100%;
+padding:15px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+color:white;
+border-radius:15px;
+margin-bottom:10px;
+}
+
+.roi-result{
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+#saving{
+font-size:70px;
+font-weight:900;
+color:var(--primary);
+margin:20px 0;
+}
+
+@media(max-width:900px){
+
+.roi-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- VERGLEICH -->
+<!-- ===================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+AIVIO vs. Traditioneller Support
+</h2>
+
+</div>
+
+<div class="comparison glass">
+
+<table>
+
+<tr>
+<th>Bereich</th>
+<th>AIVIO</th>
+<th>Traditionell</th>
+</tr>
+
+<tr>
+<td>Verfügbarkeit</td>
+<td>24/7</td>
+<td>Öffnungszeiten</td>
+</tr>
+
+<tr>
+<td>Kosten</td>
+<td>Niedrig</td>
+<td>Hoch</td>
+</tr>
+
+<tr>
+<td>Skalierbarkeit</td>
+<td>Unbegrenzt</td>
+<td>Begrenzt</td>
+</tr>
+
+<tr>
+<td>Geschwindigkeit</td>
+<td>Sekunden</td>
+<td>Minuten/Stunden</td>
+</tr>
+
+<tr>
+<td>Mehrsprachigkeit</td>
+<td>50+</td>
+<td>Begrenzt</td>
+</tr>
+
+<tr>
+<td>Wartungsaufwand</td>
+<td>Minimal</td>
+<td>Hoch</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.comparison{
+padding:40px;
+border-radius:30px;
+overflow:auto;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:rgba(0,191,255,.15);
+}
+
+th,td{
+padding:20px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- STATISTIKEN -->
+<!-- ===================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="stats-grid">
+
+<div class="stat-item">
+<div class="counter" data-target="24">0</div>
+<span>24/7 Support</span>
+</div>
+
+<div class="stat-item">
+<div class="counter" data-target="50">0</div>
+<span>Sprachen</span>
+</div>
+
+<div class="stat-item">
+<div class="counter" data-target="99">0</div>
+<span>% Verfügbarkeit</span>
+</div>
+
+<div class="stat-item">
+<div class="counter" data-target="70">0</div>
+<span>% weniger Supportaufwand</span>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:30px;
+text-align:center;
+}
+
+.stat-item{
+padding:40px;
+}
+
+.counter{
+font-size:72px;
+font-weight:900;
+color:var(--primary);
+}
+
+.stat-item span{
+display:block;
+margin-top:10px;
+color:var(--muted);
+}
+
+@media(max-width:900px){
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:600px){
+
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<script>
+
+function calculateROI(){
+
+let salary =
+parseFloat(document.getElementById("salary").value);
+
+let tickets =
+parseFloat(document.getElementById("tickets").value);
+
+let minutes =
+parseFloat(document.getElementById("minutes").value);
+
+let monthlyCost =
+salary * (tickets * minutes / 10000);
+
+let saving =
+monthlyCost * 0.7;
+
+document.getElementById("saving").innerHTML =
+saving.toLocaleString('de-DE') + " €";
+
+}
+
+</script><!-- ===================================== -->
+<!-- ÜBER UNS -->
+<!-- ===================================== -->
+
+<section id="about">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Die Menschen hinter AIVIO
+</h2>
+
+<p>
+AIVIO wurde am 01.01.2026 mit der Vision gegründet,
+Kundenservice einfacher, schneller und effizienter zu gestalten.
+Unser Ziel ist es, Unternehmen mit moderner KI-Technologie zu unterstützen
+und gleichzeitig die Kundenzufriedenheit nachhaltig zu verbessern.
+</p>
+
+</div>
+
+<div class="founder-grid">
+
+<div class="founder-card glass">
+
+<div class="avatar">
+CS
+</div>
+
+<h3>Clemens Schuster</h3>
+
+<span>
+Co-Founder & CEO
+</span>
+
+<p>
+Verantwortlich für Strategie, Produktentwicklung
+und Unternehmenswachstum.
+</p>
+
+<a href="https://www.linkedin.com/" target="_blank" class="linkedin-btn">
+LinkedIn
+</a>
+
+</div>
+
+<div class="founder-card glass">
+
+<div class="avatar">
+TS
+</div>
+
+<h3>Timo Youssoufa Seydi</h3>
+
+<span>
+Co-Founder & CEO
+</span>
+
+<p>
+Verantwortlich für Technologie, Innovation
+und KI-Infrastruktur.
+</p>
+
+<a href="https://www.linkedin.com/" target="_blank" class="linkedin-btn">
+LinkedIn
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.founder-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:40px;
+}
+
+.founder-card{
+padding:50px;
+border-radius:30px;
+text-align:center;
+}
+
+.avatar{
+width:110px;
+height:110px;
+border-radius:50%;
+margin:auto;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+font-weight:800;
+background:linear-gradient(
+135deg,
+var(--primary),
+var(--secondary)
+);
+margin-bottom:25px;
+}
+
+.founder-card h3{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.founder-card span{
+color:var(--primary);
+font-weight:600;
+}
+
+.founder-card p{
+margin-top:20px;
+line-height:1.8;
+color:var(--muted);
+}
+
+.linkedin-btn{
+display:inline-block;
+margin-top:25px;
+padding:14px 24px;
+border-radius:14px;
+background:rgba(255,255,255,.05);
+text-decoration:none;
+color:white;
+}
+
+@media(max-width:900px){
+
+.founder-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- TESTIMONIALS -->
+<!-- ===================================== -->
+
+<section>
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Was unsere Kunden sagen
+</h2>
+
+</div>
+
+<div class="testimonial-grid">
+
+<div class="testimonial glass">
+
+<p>
+„AIVIO hat unsere Reaktionszeiten drastisch reduziert.
+Unsere Kunden erhalten nun rund um die Uhr Unterstützung.“
+</p>
+
+<h4>
+Geschäftsführer eines Online-Shops
+</h4>
+
+</div>
+
+<div class="testimonial glass">
+
+<p>
+„Die Implementierung war überraschend schnell.
+Bereits nach wenigen Tagen war das System produktiv.“
+</p>
+
+<h4>
+IT-Unternehmen
+</h4>
+
+</div>
+
+<div class="testimonial glass">
+
+<p>
+„Wir sparen monatlich erhebliche Supportkosten
+und verbessern gleichzeitig die Kundenzufriedenheit.“
+</p>
+
+<h4>
+Dienstleistungsunternehmen
+</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.testimonial{
+padding:40px;
+border-radius:25px;
+}
+
+.testimonial p{
+line-height:1.9;
+margin-bottom:25px;
+}
+
+.testimonial h4{
+color:var(--primary);
+}
+
+@media(max-width:1000px){
+
+.testimonial-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- FAQ -->
+<!-- ===================================== -->
+
+<section id="faq">
+
+<div class="container">
+
+<div class="section-title">
+
+<h2>
+Häufig gestellte Fragen
+</h2>
+
+</div>
+
+<div class="faq-container">
+
+<div class="faq-item">
+<button class="faq-question">
+Was ist AIVIO?
+</button>
+<div class="faq-answer">
+AIVIO ist eine KI Customer Experience Platform zur Automatisierung von Kundenservice.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Ist AIVIO DSGVO-konform?
+</button>
+<div class="faq-answer">
+Ja, sämtliche Systeme werden DSGVO-konform betrieben.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Welche Sprachen werden unterstützt?
+</button>
+<div class="faq-answer">
+Über 50 Sprachen weltweit.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Wie lange dauert die Implementierung?
+</button>
+<div class="faq-answer">
+Je nach Projekt wenige Tage bis wenige Wochen.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Kann AIVIO mit CRM-Systemen verbunden werden?
+</button>
+<div class="faq-answer">
+Ja, über Schnittstellen und individuelle Integrationen.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Ist die KI selbst gehostet?
+</button>
+<div class="faq-answer">
+Ja, auf Wunsch vollständig selbst gehostet.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Für welche Unternehmen eignet sich AIVIO?
+</button>
+<div class="faq-answer">
+Für KMU, Online-Shops, Dienstleister und größere Unternehmen.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Wie hoch sind die Einsparungen?
+</button>
+<div class="faq-answer">
+Viele Unternehmen reduzieren ihren Supportaufwand um bis zu 70 %.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Gibt es laufenden Support?
+</button>
+<div class="faq-answer">
+Ja, inklusive Wartung und Optimierung.
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">
+Kann ich eine Demo erhalten?
+</button>
+<div class="faq-answer">
+Ja, jederzeit über unser Kontaktformular.
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.faq-container{
+max-width:1000px;
+margin:auto;
+}
+
+.faq-item{
+margin-bottom:15px;
+border-radius:18px;
+overflow:hidden;
+background:rgba(255,255,255,.04);
+}
+
+.faq-question{
+width:100%;
+padding:25px;
+text-align:left;
+border:none;
+background:none;
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+padding:0 25px;
+transition:.4s;
+color:var(--muted);
+line-height:1.8;
+}
+
+.faq-item.active .faq-answer{
+max-height:200px;
+padding:0 25px 25px;
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- KONTAKT -->
+<!-- ===================================== -->
+
+<section id="contact">
+
+<div class="container">
+
+<div class="contact-box glass">
+
+<div class="section-title">
+
+<h2>
+Vereinfachen Sie Ihren Kundenservice noch heute.
+</h2>
+
+<p>
+Lassen Sie uns gemeinsam herausfinden,
+wie AIVIO Ihr Unternehmen unterstützen kann.
+</p>
+
+</div>
+
+<form class="contact-form" action="mailto:schusti6969@gmail.com" method="post" enctype="text/plain"><input type="text" placeholder="Name" required>
+
+<input type="text" placeholder="Unternehmen" required>
+
+<input type="email" placeholder="E-Mail" required>
+
+<input type="tel" placeholder="Telefon">
+
+<textarea placeholder="Nachricht"></textarea>
+
+<button type="submit" class="btn btn-primary">
+Kostenlose Erstberatung sichern
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.contact-box{
+padding:60px;
+border-radius:35px;
+}
+
+.contact-form{
+display:flex;
+flex-direction:column;
+gap:20px;
+max-width:800px;
+margin:auto;
+}
+
+.contact-form input,
+.contact-form textarea{
+padding:18px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+border-radius:15px;
+color:white;
+}
+
+.contact-form textarea{
+height:180px;
+resize:none;
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- FOOTER -->
+<!-- ===================================== -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+
+<h3>AIVIO</h3>
+
+<p>
+Wir vereinfachen Kundenservice
+durch intelligente KI.
+</p>
+
+</div>
+
+<div>
+
+<h4>Navigation</h4>
+
+<ul>
+<li><a href="#features">Features</a></li>
+<li><a href="#industries">Branchen</a></li>
+<li><a href="#roi">ROI Rechner</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+
+</div>
+
+<div>
+
+<h4>Rechtliches</h4>
+
+<ul>
+<li><a href="#">Datenschutz</a></li>
+<li><a href="#">Impressum</a></li>
+</ul>
+
+</div>
+
+<div>
+
+<h4>Kontakt</h4>
+
+<ul>
+<li>Clemens Schuster</li>
+<li>St. Pölten, Österreich</li>
+<li><a href="mailto:schusti6969@gmail.com">schusti6969@gmail.com</a></li>
+<li><a href="tel:+436765501233">0676 5501233</a></li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+© 2026 AIVIO GmbH · Alle Rechte vorbehalten
+
+</div>
+
+</div>
+
+
+<section id="impressum">
+<div class="container">
+<div class="section-title">
+<h2>Impressum</h2>
+<p><strong>Clemens Schuster</strong><br>
+St. Pölten, Österreich<br>
+E-Mail: schusti6969@gmail.com<br>
+Telefon: 0676 5501233</p>
+<p>Vor Veröffentlichung bitte vollständige Anschrift und ggf. Firmendaten ergänzen.</p>
+</div>
+</div>
+</section>
+
+<section id="datenschutz">
+<div class="container">
+<div class="section-title">
+<h2>Datenschutzerklärung</h2>
+<p>Bei Kontaktanfragen werden die eingegebenen Daten ausschließlich zur Bearbeitung der Anfrage verwendet. Vor Veröffentlichung sollte eine vollständige DSGVO-konforme Datenschutzerklärung ergänzt werden.</p>
+</div>
+</div>
+</section>
+
+</footer>
+
+<style>
+
+footer{
+padding:100px 0 40px;
+border-top:1px solid rgba(255,255,255,.05);
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:40px;
+}
+
+.footer-grid h4{
+margin-bottom:20px;
+}
+
+.footer-grid ul{
+list-style:none;
+}
+
+.footer-grid li{
+margin-bottom:12px;
+color:var(--muted);
+}
+
+.footer-grid a{
+color:var(--muted);
+text-decoration:none;
+}
+
+.footer-bottom{
+margin-top:60px;
+padding-top:30px;
+border-top:1px solid rgba(255,255,255,.05);
+text-align:center;
+color:var(--muted);
+}
+
+@media(max-width:900px){
+
+.footer-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ===================================== -->
+<!-- JAVASCRIPT -->
+<!-- ===================================== -->
+
+<script>
+
+/* FAQ */
+
+document.querySelectorAll(".faq-question")
+.forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+btn.parentElement.classList.toggle("active");
+
+});
+
+});
+
+/* Counter Animation */
+
+const counters =
+document.querySelectorAll(".counter");
+
+const observer =
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+let counter =
+entry.target;
+
+let target =
++counter.dataset.target;
+
+let count = 0;
+
+let update = () => {
+
+count += target / 80;
+
+if(count < target){
+
+counter.innerText =
+Math.floor(count);
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText = target;
+
+}
+
+};
+
+update();
+
+}
+
+});
+
+});
+
+counters.forEach(counter=>{
+
+observer.observe(counter);
+
+});
+
+/* Scroll Reveal */
+
+const revealElements =
+document.querySelectorAll(
+'.glass,.feature-card,.industry-card,.testimonial,.founder-card'
+);
+
+const revealObserver =
+new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.animate(
+[
+{
+opacity:0,
+transform:'translateY(40px)'
+},
+{
+opacity:1,
+transform:'translateY(0)'
+}
+],
+{
+duration:700,
+fill:'forwards'
+}
+);
+
+}
+
+});
+
+});
+
+revealElements.forEach(el=>{
+
+revealObserver.observe(el);
+
+});
+
+</script>
+
+</body>
+</html>
